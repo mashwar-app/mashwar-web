@@ -1,58 +1,123 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/mashwar-web/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <meta name="description" content="مشوار — تطبيق المشاوير">
+  <meta name="theme-color" content="#0E1B2A">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="mashwar">
+  <meta name="apple-mobile-web-app-title" content="مشوار">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>mashwar</title>
+  <title>مشوار</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- The app's own text font, fetched while the engine is still loading, so the
+       first screen does not paint with a fallback face and then swap. -->
+  <link rel="preload" href="assets/assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Tajawal-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+  <style>
+    /* The engine takes a few seconds to arrive on a cold visit. This screen
+       covers that wait with the app's own colours instead of a white page. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0E1B2A;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: radial-gradient(120% 90% at 50% 0%, #1B3A5B 0%, #0E1B2A 62%, #0A1420 100%);
+      color: #FFFFFF;
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      transition: opacity 350ms ease;
+      z-index: 10;
+    }
+    #splash.gone { opacity: 0; pointer-events: none; }
+    #splash .mark {
+      width: 84px;
+      height: 84px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      background: linear-gradient(160deg, #FFC24B 0%, #F59E0B 100%);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, .35);
+      animation: bob 1.6s ease-in-out infinite;
+    }
+    #splash h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    #splash p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, .62);
+    }
+    #splash .bar {
+      width: 132px;
+      height: 4px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .14);
+    }
+    #splash .bar i {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 4px;
+      background: #FFC24B;
+      animation: slide 1.15s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes slide {
+      0% { transform: translateX(90px); }
+      100% { transform: translateX(-90px); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="splash">
+    <div class="mark">🚕</div>
+    <h1>مشوار</h1>
+    <p>لحظة واحدة ونجهّز الخريطة…</p>
+    <div class="bar"><i></i></div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    // Flutter fires this on window as soon as it has painted its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('gone');
+      setTimeout(function () { splash.remove(); }, 400);
+    });
+    // A slow engine must not leave the splash up for ever if the first frame
+    // arrives late: it fades anyway, so the app is never hidden behind it.
+    setTimeout(function () {
+      var splash = document.getElementById('splash');
+      if (splash) { splash.classList.add('gone'); setTimeout(function () { splash.remove(); }, 400); }
+    }, 12000);
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
