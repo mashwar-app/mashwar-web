@@ -25,12 +25,13 @@
 
   <style>
     /* The engine takes a few seconds to arrive on a cold visit. This screen
-       covers that wait with the app's own colours instead of a white page. */
+       covers that wait with the official mark on the brand gradient instead of
+       a white page. */
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
-      background: #0E1B2A;
+      background: #6644EC;
     }
     #splash {
       position: fixed;
@@ -39,55 +40,32 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      background: radial-gradient(120% 90% at 50% 0%, #1B3A5B 0%, #0E1B2A 62%, #0A1420 100%);
-      color: #FFFFFF;
-      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      gap: 26px;
+      background: linear-gradient(180deg, #6644EC 0%, #3A58EB 100%);
       transition: opacity 350ms ease;
       z-index: 10;
     }
     #splash.gone { opacity: 0; pointer-events: none; }
-    #splash .mark {
-      width: 84px;
-      height: 84px;
-      border-radius: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      background: linear-gradient(160deg, #FFC24B 0%, #F59E0B 100%);
-      box-shadow: 0 14px 34px rgba(245, 158, 11, .35);
-      animation: bob 1.6s ease-in-out infinite;
-    }
-    #splash h1 {
-      margin: 0;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-    #splash p {
-      margin: 0;
-      font-size: 14px;
-      color: rgba(255, 255, 255, .62);
+    #splash img {
+      width: min(64vw, 340px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 40px rgba(10, 16, 40, .28));
     }
     #splash .bar {
       width: 132px;
       height: 4px;
       border-radius: 4px;
       overflow: hidden;
-      background: rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .22);
     }
     #splash .bar i {
       display: block;
       width: 40%;
       height: 100%;
       border-radius: 4px;
-      background: #FFC24B;
+      background: #FFB020;
       animation: slide 1.15s ease-in-out infinite;
-    }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
     }
     @keyframes slide {
       0% { transform: translateX(90px); }
@@ -97,9 +75,7 @@
 </head>
 <body>
   <div id="splash">
-    <div class="mark">🚕</div>
-    <h1>مشوار X بريس</h1>
-    <p>لحظة واحدة ونجهّز الخريطة…</p>
+    <img src="logo_art.png" alt="مشوار X بريس" />
     <div class="bar"><i></i></div>
   </div>
 
